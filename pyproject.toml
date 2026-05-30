@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-learning"
+version = "0.1.0"
+description = "全网调研 + RAG 知识库：输入一个方向，自动爬取/清洗/总结/建库，并支持问答检索"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+    # 流水线核心
+    "crawl4ai>=0.4",          # 网页 -> 洁净 markdown
+    "lancedb>=0.13",          # 嵌入式向量库 (向量 + FTS)
+    "docling>=2.0",           # PDF/文档 -> 文本
+    "youtube-transcript-api>=0.6",
+    "yt-dlp>=2024.0",         # B站/YouTube 字幕兜底 (--skip-download)
+    "httpx>=0.27",            # B站字幕 API 直连
+    "PyGithub>=2.3",          # GitHub 搜索/取 README
+    # 搜索 provider
+    "tavily-python>=0.5",     # 默认通用搜索
+    "ddgs>=6.0",              # 免费搜索回退（原 duckduckgo-search）
+    "google-search-results>=2.4",  # SerpAPI (谷歌学术)
+    # 模型 API (全 API 方案)
+    "anthropic>=0.40",
+    "openai>=1.40",
+    # 框架
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-dotenv>=1.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+openlearning = "openlearning.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
